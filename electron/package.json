@@ -1,0 +1,28 @@
+{
+  "name": "venus-browser",
+  "version": "1.1.0",
+  "main": "main.js",
+  "description": "Venus Browser — Isolated Multi-Profile Browser with Auto-Updater",
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.venusbrowser.desktop",
+    "productName": "Venus Browser",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "publish": [{ "provider": "github", "owner": "YOUR_GITHUB_USERNAME", "repo": "VenusBrowser" }],
+    "mac": { "category": "public.app-category.developer-tools", "icon": "build/icon.icns", "target": ["dmg", "zip"] },
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
+    "extraResources": [{ "from": "../backend/dist/", "to": ".", "filter": ["venus-backend", "venus-backend.exe"] }]
+  }
+}

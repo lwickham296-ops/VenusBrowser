@@ -1,0 +1,14 @@
+venv/
+node_modules/
+__pycache__/
+_pyi_build/
+dist/
+build/
+*.log
+*.pid
+*.bak.json
+store.json
+logs.json
+auth.json
+passcode.json
+profiles/

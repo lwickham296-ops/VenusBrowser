@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+docker
+pydantic
+python-multipart
+pywebview
+pillow
+websockets
+httpx

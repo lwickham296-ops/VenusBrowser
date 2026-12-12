@@ -1,0 +1,278 @@
+{
+  "entries": [
+    {
+      "timestamp": "2026-12-12 07:43:53",
+      "action": "create",
+      "profile_id": "k8ad87f",
+      "details": "Created profile Daniel Strain via modal",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 07:44:15",
+      "action": "create",
+      "profile_id": "k13e0ac",
+      "details": "Created profile Profile 1 via modal",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 07:48:58",
+      "action": "create",
+      "profile_id": "k9c6d3e",
+      "details": "Created profile Profile 1 via modal",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 07:49:49",
+      "action": "proxifly_import",
+      "profile_id": null,
+      "details": "Imported 15 socks5 proxies from Proxifly",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 07:56:07",
+      "action": "open",
+      "profile_id": "k8ad87f",
+      "details": "Opened chrome (desktop) profile Daniel Strain",
+      "duration_ms": 500
+    },
+    {
+      "timestamp": "2026-12-12 08:13:13",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:13:13",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:13:17",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:25:32",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:25:32",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:25:32",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:25:32",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:33:19",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:36:06",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:36:50",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:41:55",
+      "action": "open",
+      "profile_id": "k8ad87f",
+      "details": "Opened chrome (desktop) profile Daniel Strain",
+      "duration_ms": 500
+    },
+    {
+      "timestamp": "2026-12-12 08:43:51",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:44:29",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:45:21",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:51:57",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:54:50",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:56:36",
+      "action": "open",
+      "profile_id": "k13e0ac",
+      "details": "Opened chrome (desktop) profile Profile 1",
+      "duration_ms": 500
+    },
+    {
+      "timestamp": "2026-12-12 08:56:43",
+      "action": "open",
+      "profile_id": "k9c6d3e",
+      "details": "Opened chrome (desktop) profile Profile 1",
+      "duration_ms": 500
+    },
+    {
+      "timestamp": "2026-12-12 08:56:55",
+      "action": "stop",
+      "profile_id": "k9c6d3e",
+      "details": "Stopped profile Profile 1",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:56:56",
+      "action": "stop",
+      "profile_id": "k13e0ac",
+      "details": "Stopped profile Profile 1",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:56:57",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 08:59:40",
+      "action": "bulk_open",
+      "profile_id": null,
+      "details": "Opened 3 profiles",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:00:00",
+      "action": "bulk_stop",
+      "profile_id": null,
+      "details": "Stopped 3 profiles",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:09:56",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:11:54",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:12:12",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:13:46",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:14:46",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:19:28",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:19:37",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:33:14",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:34:51",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    },
+    {
+      "timestamp": "2026-12-12 09:37:15",
+      "action": "stop",
+      "profile_id": "k8ad87f",
+      "details": "Stopped profile Daniel Strain",
+      "duration_ms": null
+    }
+  ],
+  "by_action": {
+    "create": 3,
+    "proxifly_import": 1,
+    "open": 4,
+    "stop": 28,
+    "bulk_open": 1,
+    "bulk_stop": 1
+  }
+}
