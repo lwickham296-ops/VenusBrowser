@@ -330,7 +330,7 @@ def open_profile(pid: str):
     ua = prof.get("user_agent") or (SAFARI_UA if prof["engine"] == "safari" else DEVICE_PRESETS.get(prof.get("device_type", "desktop"), DEVICE_PRESETS["desktop"])["ua"])
     _prepare_session_restore(prof)
     ext_mount = build_profile_extension(prof)
-    flags = ["--window-position=0,0", "--start-maximized", f"--window-size={w},{h}", f"--load-extension={ext_mount}", "--remote-debugging-port=9222", "--no-first-run"]
+    flags = ["--window-position=0,0", "--start-maximized", f"--window-size={w},{h}", f"--load-extension={ext_mount}", "--remote-debugging-port=9222", "--no-first-run", "--disable-quic", "--disable-dev-shm-usage", "--dns-prefetch-disable"]
     if prof.get("persist_session", True):
         flags.append("--restore-last-session")
     if prof.get("camera_mic") or prof.get("deep_live_cam") or prof.get("android_phone"):
@@ -361,7 +361,7 @@ def open_profile(pid: str):
     if prof.get("language"):
         env["LC_ALL"] = env["LANG"] = prof["language"].replace("-", "_") + ".UTF-8"
     client.containers.run(
-        image, name=prof["container_name"], detach=True, shm_size="1g", dns=["8.8.8.8", "1.1.1.1"],
+        image, name=prof["container_name"], detach=True, shm_size="2g", sysctls={"net.ipv6.conf.all.disable_ipv6": "1"}, dns=["1.1.1.1", "8.8.8.8"],
         security_opt=["seccomp=unconfined"], environment=env, ports={"3000/tcp": prof["port"]},
         volumes={prof["path"]: {"bind": "/config", "mode": "rw"}, str(EXTENSIONS_DIR): {"bind": "/extensions", "mode": "ro"}},
         restart_policy={"Name": "unless-stopped"},
