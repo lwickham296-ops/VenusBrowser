@@ -18,11 +18,52 @@
   "build": {
     "appId": "com.venusbrowser.desktop",
     "productName": "Venus Browser",
-    "directories": { "buildResources": "build", "output": "dist" },
-    "publish": [{ "provider": "github", "owner": "lwickham296-ops", "repo": "VenusBrowser" }],
-    "mac": { "category": "public.app-category.developer-tools", "icon": "build/icon.icns", "target": ["dmg", "zip"] },
-    "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
-    "extraResources": [{ "from": "../backend/dist/", "to": ".", "filter": ["venus-backend", "venus-backend.exe"] }]
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "lwickham296-ops",
+        "repo": "VenusBrowser",
+        "releaseType": "release"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "../backend/dist/",
+        "to": ".",
+        "filter": [
+          "venus-backend",
+          "venus-backend.exe"
+        ]
+      }
+    ]
   }
 }
