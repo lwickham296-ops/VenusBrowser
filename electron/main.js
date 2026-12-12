@@ -5,6 +5,14 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 
+app.setName("Venus Browser");
+const APP_ICON = fs.existsSync(path.join(__dirname, "../backend/venus_icon.png"))
+  ? path.join(__dirname, "../backend/venus_icon.png")
+  : path.join(__dirname, "build/icon.ico");
+if (process.platform === "darwin" && app.dock && fs.existsSync(APP_ICON)) {
+  app.dock.setIcon(APP_ICON);
+}
+
 const IS_WIN = process.platform === "win32";
 const BASE_DIR = path.join(app.getPath("appData"), "VenusBrowser");
 const BIN_NAME = IS_WIN ? "venus-backend.exe" : "venus-backend";
@@ -107,6 +115,7 @@ function openProfilePopup(targetUrl, title = "Isolated Browser") {
   const pid = pidMatch ? pidMatch[1] : "";
 
   const win = new BrowserWindow({
+    icon: APP_ICON,
     width: 1280, height: 840, title, backgroundColor: "#0b132b",
     webPreferences: { nodeIntegration: false, contextIsolation: true },
   });
@@ -130,6 +139,7 @@ function openProfilePopup(targetUrl, title = "Isolated Browser") {
 
 function createMainWindow() {
   mainWindow = new BrowserWindow({
+    icon: APP_ICON,
     width: 1360, height: 860, minWidth: 1024, minHeight: 680,
     title: "Venus Browser", backgroundColor: "#0b132b",
     webPreferences: { nodeIntegration: false, contextIsolation: true },
