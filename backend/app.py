@@ -353,6 +353,14 @@ def open_profile(pid: str):
     log_operation("open", pid, f"Opened {prof['engine']} ({prof.get('device_type','desktop')}) profile {prof['name']}", 500)
     return {"status": "running", "url": f"http://127.0.0.1:{prof['port']}"}
 
+@app.post("/api/profiles/stop-by-port/{port}")
+def stop_profile_by_port(port: int):
+    store = load_store()
+    prof = next((p for p in store.get("profiles", []) if int(p.get("port", 0)) == port), None)
+    if not prof:
+        return {"ok": False, "message": "Profile not found for port"}
+    return stop_profile(prof["id"])
+
 @app.post("/api/profiles/{pid}/stop")
 def stop_profile(pid: str):
     store = load_store()

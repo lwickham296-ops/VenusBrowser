@@ -92,11 +92,19 @@ function setupAutoUpdater() {
   setTimeout(() => { autoUpdater.checkForUpdatesAndNotify().catch(() => {}); }, 4000);
 }
 
-function stopProfile(pid) {
-  if (!pid) return;
-  const req = http.request(`${BASE_URL}/api/profiles/${pid}/stop`, { method: "POST" });
-  req.on("error", () => {});
-  req.end();
+function stopProfile(pid, port) {
+  return new Promise((resolve) => {
+    const endpoint = pid
+      ? `${BASE_URL}/api/profiles/${encodeURIComponent(pid)}/stop`
+      : (port && /^\d+$/.test(String(port)) ? `${BASE_URL}/api/profiles/stop-by-port/${port}` : null);
+    if (!endpoint) return resolve();
+    const req = http.request(endpoint, { method: "POST" }, (res) => {
+      res.on("data", () => {});
+      res.on("end", resolve);
+    });
+    req.on("error", resolve);
+    req.end();
+  });
 }
 
 function openProfilePopup(targetUrl, title = "Isolated Browser") {
@@ -130,10 +138,11 @@ function openProfilePopup(targetUrl, title = "Isolated Browser") {
 
   win.on("closed", () => {
     profileWindows.delete(port);
-    stopProfile(pid);
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      setTimeout(() => mainWindow.webContents.executeJavaScript("if(typeof loadState==='function')loadState()"), 1200);
-    }
+    stopProfile(pid, port).then(() => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.executeJavaScript("if(typeof loadState==='function')loadState()");
+      }
+    });
   });
 }
 
