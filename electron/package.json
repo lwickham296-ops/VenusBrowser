@@ -19,7 +19,7 @@
     "appId": "com.venusbrowser.desktop",
     "productName": "Venus Browser",
     "directories": { "buildResources": "build", "output": "dist" },
-    "publish": [{ "provider": "github", "owner": "YOUR_GITHUB_USERNAME", "repo": "VenusBrowser" }],
+    "publish": [{ "provider": "github", "owner": "lwickham296-ops", "repo": "VenusBrowser" }],
     "mac": { "category": "public.app-category.developer-tools", "icon": "build/icon.icns", "target": ["dmg", "zip"] },
     "win": { "icon": "build/icon.ico", "target": [{ "target": "nsis", "arch": ["x64"] }] },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
