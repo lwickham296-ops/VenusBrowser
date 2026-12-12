@@ -312,7 +312,7 @@ def open_profile(pid: str):
     w, h = res.split("x") if "x" in res else ("1440", "900")
     ua = prof.get("user_agent") or (SAFARI_UA if prof["engine"] == "safari" else DEVICE_PRESETS.get(prof.get("device_type", "desktop"), DEVICE_PRESETS["desktop"])["ua"])
     ext_mount = build_profile_extension(prof)
-    flags = [f"--window-size={w},{h}", f"--load-extension={ext_mount}", "--remote-debugging-port=9222", "--no-first-run"]
+    flags = ["--window-position=0,0", "--start-maximized", f"--window-size={w},{h}", f"--load-extension={ext_mount}", "--remote-debugging-port=9222", "--no-first-run"]
     if prof.get("persist_session", True):
         flags.append("--restore-last-session")
     if prof.get("camera_mic") or prof.get("deep_live_cam") or prof.get("android_phone"):
@@ -326,7 +326,7 @@ def open_profile(pid: str):
     env = {
         "PUID": "1000", "PGID": "1000",
         "TZ": prof.get("timezone", "America/Chicago"),
-        "CUSTOM_RES": res,
+        "CUSTOM_RES": res, "CUSTOM_RES_W": w, "CUSTOM_RES_H": h,
         "CHROME_CLI": " ".join(flags),
         "WEBRTC_MODE": prof.get("webRTC_mode", "disabled"),
         "CANVAS_NOISE": "1" if prof.get("canvas_noise", True) else "0",
