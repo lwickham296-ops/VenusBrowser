@@ -292,6 +292,22 @@ def create_profile(item: ProfileIn):
     log_operation("create", pid, f"Created profile {rec['name']} via modal")
     return rec
 
+def _prepare_session_restore(prof: dict):
+    if not prof.get("persist_session", True):
+        return
+    pdir = Path(prof["path"])
+    for rel in [".config/chromium/Default/Preferences", "Default/Preferences"]:
+        pref_file = pdir / rel
+        if pref_file.exists():
+            try:
+                data = json.loads(pref_file.read_text(encoding="utf-8"))
+                data.setdefault("profile", {})["exit_type"] = "Normal"
+                data["profile"]["exited_cleanly"] = True
+                data.setdefault("session", {})["restore_on_startup"] = 1
+                pref_file.write_text(json.dumps(data), encoding="utf-8")
+            except Exception:
+                pass
+
 @app.post("/api/profiles/{pid}/open")
 def open_profile(pid: str):
     store = load_store()
@@ -302,6 +318,7 @@ def open_profile(pid: str):
     try:
         c = client.containers.get(prof["container_name"])
         if c.status != "running":
+            _prepare_session_restore(prof)
             c.start()
         prof["last_opened"] = datetime.now().strftime("%m-%d %H:%M:%S")
         save_store(store)
@@ -311,6 +328,7 @@ def open_profile(pid: str):
     res = prof.get("resolution", "1440x900")
     w, h = res.split("x") if "x" in res else ("1440", "900")
     ua = prof.get("user_agent") or (SAFARI_UA if prof["engine"] == "safari" else DEVICE_PRESETS.get(prof.get("device_type", "desktop"), DEVICE_PRESETS["desktop"])["ua"])
+    _prepare_session_restore(prof)
     ext_mount = build_profile_extension(prof)
     flags = ["--window-position=0,0", "--start-maximized", f"--window-size={w},{h}", f"--load-extension={ext_mount}", "--remote-debugging-port=9222", "--no-first-run"]
     if prof.get("persist_session", True):
@@ -368,7 +386,13 @@ def stop_profile(pid: str):
     if not prof:
         raise HTTPException(404, "Profile not found")
     try:
-        client.containers.get(prof["container_name"]).stop(timeout=2)
+        c = client.containers.get(prof["container_name"])
+        if c.status == "running":
+            try:
+                c.exec_run("pkill -TERM -f chromium")
+            except Exception:
+                pass
+            c.stop(timeout=10)
     except docker.errors.NotFound:
         pass
     log_operation("stop", pid, f"Stopped profile {prof['name']}")
